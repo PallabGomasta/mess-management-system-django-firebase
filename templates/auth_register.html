@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Mess Management Online</title>
+  <style>
+    body {margin:0;font-family:Poppins,sans-serif;background:linear-gradient(135deg,#e6f0ff,#ffffff);display:flex;justify-content:center;align-items:center;height:100vh;}
+    .container {width:450px;height:380px;background:white;border-radius:16px;box-shadow:0 4px 15px rgba(0,0,0,0.1);text-align:center;padding:25px;}
+    .header {display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:15px;}
+    .header img {height:80px;width:80px;}
+    .header-title {font-size:24px;font-weight:bold;color:#004aad;}
+    input {width:80%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:14px;}
+    button {background-color:#004aad;color:white;border:none;padding:10px 15px;border-radius:8px;width:100%;cursor:pointer;font-weight:bold;margin-top:10px;}
+    button:hover{background-color:#003b8e;}
+    .switch{margin-top:10px;font-size:14px;}
+    .switch a{color:#004aad;text-decoration:none;font-weight:600;}
+    .dialog{background:#fee;border:1px solid #f99;border-radius:8px;padding:10px;color:#900;margin-top:10px;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="{% static 'images/logo.png' %}" alt="Logo">
+      <div class="header-title">Mess Management Online</div>
+    </div>
+    <h2>Register</h2>
+
+    {% if error_message %}
+      <div class="dialog">{{ error_message }}</div>
+    {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Full Name" required />
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button type="submit">Register</button>
+    </form>
+
+    <div class="switch">
+      Already have an account? <a href="{% url 'login' %}">Login</a>
+    </div>
+  </div>
+</body>
+</html>

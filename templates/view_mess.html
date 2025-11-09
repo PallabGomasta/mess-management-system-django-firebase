@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>View Mess</title>
+<style>
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#f4f4f9; margin:0; color:#2c3e50; padding:20px;}
+h1,h2 { color:#1f3a93; }
+table { width:100%; border-collapse:collapse; margin-top:10px; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+th, td { border:1px solid #ccc; padding:10px; text-align:center;}
+th { background:#ecf0f1; }
+tfoot th { background:#d0d3d4; }
+</style>
+</head>
+<body>
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary" style="margin-top:20px;background-color:#ccc;">⬅ Back to Dashboard</a>
+
+<h1>View Mess</h1>
+{% for mess in mess_list %}
+<h2>Mess ID: {{ mess.mess_id }}</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Member (Role)</th>
+            <th>Meals</th>
+            <th>Cash</th>
+            <th>Expense</th>
+            <th>Individual Cost</th>
+            <th>Balance</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for member in mess.members %}
+        <tr>
+            <td>{{ member.name }} ({{ member.role|title }})</td>
+            <td>{{ member.meals }}</td>
+            <td>{{ member.cash }}</td>
+            <td>{{ member.expense }}</td>
+            <td>{{ member.individual_cost|floatformat:2 }}</td>
+            <td>{{ member.balance|floatformat:2 }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr>
+            <th>Total</th>
+            <th>{{ mess.totals.meals }}</th>
+            <th>{{ mess.totals.cash }}</th>
+            <th>{{ mess.totals.expense }}</th>
+            <th>-</th>
+            <th>{{ mess.totals.balance|floatformat:2 }}</th>
+        </tr>
+        <tr>
+            <th colspan="6">Meal Rate: {{ mess.totals.meal_rate|floatformat:2 }}</th>
+        </tr>
+    </tfoot>
+</table>
+{% empty %}
+<p>No mess data available.</p>
+{% endfor %}
+</body>
+</html>
